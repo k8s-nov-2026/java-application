@@ -1,8 +1,8 @@
 FROM quay.io/centos/centos:stream9
-MAINTAINER "DEV ops team"
 COPY mongo.repo /etc/yum.repos.d
 RUN yum -y install -y mongodb-org
-EXPOSE 27019
-RUN mkdir -P /data/db
+RUN yum -y install net-tools
+EXPOSE 27017
+RUN mkdir -p /data/db
 VOLUME /data/db
-CMD ["mongod"]
+CMD ["mongod", "--bind_ip_all"]
